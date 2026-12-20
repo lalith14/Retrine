@@ -169,7 +169,7 @@ static NSArray *canonicalPlace(NSArray *place) {
     else if ([root isEqual:@"page.spatialvoice"]) prefix = @[@"page.sing", @"page.spatialvoice"];
     else if ([root isEqual:@"page.ads"] && [child isEqual:SGKeyHideSearchVideos]) prefix = @[@"page.search.native"];
     else if (player && child &&
-             [@[@"page.player.blockedartists", @"page.player.blockedsongs", @"page.player.localfiles", SGKeyLoadAhead, SGKeyLossless] containsObject:child])
+             [@[@"page.player.blockedartists", @"page.player.blockedsongs", @"page.player.localfiles", @"page.player.losslessaddons", SGKeyLoadAhead, SGKeyLossless] containsObject:child])
         prefix = @[@"page.playback"];
     else if ([root isEqual:@"page.workshop"]) {
         if ([child isEqual:@"page.visualizers"]) prefix = @[@"page.player.redesigned"];
