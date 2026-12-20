@@ -7,6 +7,7 @@
 #import "Settings/SGModPage.h"
 #import "Settings/SGPageStyle.h"
 #import "Shared/Lossless/SGLossless.h"
+#import <objc/runtime.h>
 
 static void fill(SGModPage *page);
 
@@ -194,14 +195,12 @@ static void deleteSaved(SGModPage *page) {
 }
 
 static NSString *sg_usage;   // "12 songs · 410 MB", read when the page fills
+static char kListSection;
 
-static void fill(SGModPage *page) {
+// The add-ons' rows: one each, in the order they are asked, then Add.
+static NSArray<SGModRow *> *listRows(SGModPage *page) {
     __weak SGModPage *weakPage = page;
     NSArray<SGAddon *> *addons = SGAddonsLoad();
-
-    SGModRow *use = SGOptionRow(SGL(@"settings.lossless.addons.use.title", @"Use add-ons"),
-                                SGL(@"settings.lossless.addons.use.subtitle", @"Find a FLAC for songs with no file of yours"), SGKeyLosslessAddons);
-
     NSMutableArray<SGModRow *> *list = [NSMutableArray array];
     [addons enumerateObjectsUsingBlock:^(SGAddon *addon, NSUInteger index, BOOL *stop) {
         NSDate *resting = [SGAddonClient clientFor:addon].restingUntil;
@@ -220,6 +219,30 @@ static void fill(SGModPage *page) {
         SGModPage *current = weakPage;
         if (current) addAddon(current);
     }), @"plus")];
+    return list;
+}
+
+static void readUsage(SGModPage *page) {
+    __weak SGModPage *weakPage = page;
+    SGAddonsUsage(^(NSUInteger count, long long bytes) {
+        sg_usage = [NSString stringWithFormat:SGL(@"settings.lossless.addons.saved.format", @"%lu songs · %@"), (unsigned long)count, sizeText(bytes)];
+        [weakPage tick];
+    });
+}
+
+// After the list or the saved files changed: the add-ons' rows again, and what is saved.
+static void fill(SGModPage *page) {
+    SGModSection *section = objc_getAssociatedObject(page, &kListSection);
+    section.rows = listRows(page);
+    [page refreshVisibility];
+    readUsage(page);
+}
+
+UIViewController *SGLosslessAddonsSettingsPage(void) {
+    __block __weak SGModPage *weakPage = nil;
+
+    SGModRow *use = SGOptionRow(SGL(@"settings.lossless.addons.use.title", @"Use add-ons"),
+                                SGL(@"settings.lossless.addons.use.subtitle", @"Find a FLAC for songs with no file of yours"), SGKeyLosslessAddons);
 
     NSArray *starts = @[SGL(@"settings.lossless.addons.start.spotify", @"Play Spotify first"),
                         SGL(@"settings.lossless.addons.start.wait", @"Wait for lossless")];
@@ -259,26 +282,23 @@ static void fill(SGModPage *page) {
             inform(SGL(@"settings.lossless.addons.log.copied", @"Log copied"), nil);
         });
 
+    SGModSection *list = SGNotedSection(SGL(@"settings.lossless.addons.list.title", @"Add-ons, in the order they're asked"), @[],
+        SGL(@"settings.lossless.addons.list.footer", @"Each gets 4 s before the next is asked too. One that says \"too many requests\" rests for 3 to 15 minutes. Tap one to test, move or remove it."));
     NSString *intro = SGFlag(SGKeyLossless, NO) ? nil
         : SGL(@"settings.lossless.addons.needs_lossless", @"Turn on Lossless files in Playback & local files and restart Spotify first.");
-    [page updateIntro:intro sections:@[
+    SGModPage *page = [[SGModPage alloc] initWithTitle:SGL(@"settings.lossless.addons.title", @"Lossless add-ons") intro:intro sections:@[
         SGNotedSection(nil, @[use], SGL(@"settings.lossless.addons.use.footer",
             @"When a song has no FLAC or ALAC of yours, your add-ons are asked for one, one at a time in the order below. The first good copy "
             @"is downloaded to the Lossless folder and plays in place of Spotify's stream. Add-ons get the song's title, artist and length, nothing else.")),
-        SGNotedSection(SGL(@"settings.lossless.addons.list.title", @"Add-ons, in the order they're asked"), list,
-            SGL(@"settings.lossless.addons.list.footer", @"Each gets 4 s before the next is asked too. One that says \"too many requests\" rests for 3 to 15 minutes. Tap one to test, move or remove it.")),
+        list,
         SGSection(SGL(@"settings.lossless.addons.start.section", @"Start of song"), @[start, wait]),
         SGSection(SGL(@"settings.lossless.addons.downloads.section", @"Downloads"), @[ahead, wifi, cap, saved, clear]),
         SGSection(SGL(@"settings.lossless.addons.log.section", @"Log"), @[copyLog]),
-    ]];
-    SGAddonsUsage(^(NSUInteger count, long long bytes) {
-        sg_usage = [NSString stringWithFormat:SGL(@"settings.lossless.addons.saved.format", @"%lu songs · %@"), (unsigned long)count, sizeText(bytes)];
-        [weakPage tick];
-    });
-}
-
-UIViewController *SGLosslessAddonsSettingsPage(void) {
-    SGModPage *page = [[SGModPage alloc] initWithTitle:SGL(@"settings.lossless.addons.title", @"Lossless add-ons") intro:nil sections:@[] footer:nil];
-    fill(page);
+    ] footer:nil];
+    weakPage = page;
+    objc_setAssociatedObject(page, &kListSection, list, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    // The page reads its rows again as it first appears.
+    list.rows = listRows(page);
+    readUsage(page);
     return page;
 }
