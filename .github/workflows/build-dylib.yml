@@ -2,9 +2,12 @@ name: Build the tweak dylib only
 
 # The tweak alone, spotifyglass.dylib and its Retrine.bundle, built from the branch picked when it is run: for putting
 # in place of the spotifyglass.dylib of an IPA already built from the same Retrine version. No Spotify IPA is needed.
-# Standard variant (no WireGuard, no phone driver), with Clover, as the release kit's.
+# Standard variant (no WireGuard, no phone driver), with Clover, as the release kit's. A run button shows only once a
+# workflow is on the default branch, so a push to the add-ons branch runs it too.
 on:
   workflow_dispatch:
+  push:
+    branches: [feat/lossless-addons-1.0.3]
 
 permissions:
   contents: read
