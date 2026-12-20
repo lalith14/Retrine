@@ -9,10 +9,12 @@
 #import "SGLosslessFileGeneration.h"
 #import "SGLosslessStore.h"
 #import "LosslessQuality.h"
+#import "Shared/LosslessAddons/SGLosslessAddons.h"
 
 static const int kTries = 3;
 static const double kRetrySeconds = 2;
 static dispatch_queue_t sg_storeQueue;
+dispatch_queue_t SGLosslessStoreQueue(void) { return sg_storeQueue; }
 
 static BOOL same(id a, id b) { return a == b || [a isEqual:b]; }
 static NSString *resolveCurrent(NSArray *request) {
@@ -157,6 +159,7 @@ static NSString *resolveCurrent(NSArray *request) {
     ++_failures;
     [self cancelRetry];
     if (!_eligible || !_confirmed || !_path || _failures >= kTries) {
+        if (_failures >= kTries && _path && _current.count) SGLosslessAddonsFileFailed(_current[0], _path);
         [self cancelWait];
         _eligible = NO;
         [self stopReconcileTimer];
@@ -347,8 +350,10 @@ static NSString *resolveCurrent(NSArray *request) {
                     if (!SGLosslessCurrent(token, epoch) || ![track isEqual:request.firstObject]) return;
                     NSString *resolved = resolveCurrent(request);
                     if (![resolved isEqualToString:path] || ![generation isEqual:SGLosslessFileGeneration(path)]) return;
-                    if (SGLosslessCurrent(token, epoch) && SGLosslessStoreRemember(track, path))
+                    if (SGLosslessCurrent(token, epoch) && SGLosslessStoreRemember(track, path)) {
                         SGLog(@"lossless: playing %@ from %.2f s", path.lastPathComponent, fileSeconds);
+                        SGLosslessAddonsPlaying(track, path, fileSeconds);
+                    }
                 });
             } else {
                 [self failed:token];
@@ -373,6 +378,7 @@ static NSString *resolveCurrent(NSArray *request) {
     if (!same(uri, _current.firstObject)) { [self reset:YES]; _path = nil; _generation = nil; }
     if (!_next || !same(nextURI, _next.firstObject)) [self lower:NO];
     if (refresh || c || n) {
+        SGLosslessAddonsReconcile(state);
         _storeUnavailable = NO;
         if (refresh || c) { _current = current; _confirmed = NO; }
         if (refresh || n) _next = next;
