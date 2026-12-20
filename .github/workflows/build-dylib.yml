@@ -26,8 +26,16 @@ jobs:
       - uses: ./.github/actions/setup-theos
       - uses: ./.github/actions/setup-clover
 
+      # A failure's compiler errors are repeated as annotations, so they read without the log.
       - name: Build the tweak
-        run: env -u MAKELEVEL gmake -C tweak stage CLOVER=1 WIREGUARD=0 SG_DRIVER=0
+        run: |
+          set -o pipefail
+          if ! env -u MAKELEVEL gmake -C tweak stage CLOVER=1 WIREGUARD=0 SG_DRIVER=0 2>&1 | tee "$RUNNER_TEMP/build.log"; then
+            grep -E "error|Error|fatal|undefined|\*\*\*" "$RUNNER_TEMP/build.log" | head -n 40 | while IFS= read -r line; do
+              echo "::error::${line//%/%25}"
+            done
+            exit 1
+          fi
 
       - name: Collect the dylib and its bundle
         run: |
