@@ -57,7 +57,7 @@ PAGE(SGHeadGesturesSettingsPage) PAGE(SGLabsPage)
 PAGE(SGListeningStatsPage) PAGE(SGLiveActivitySettingsPage) PAGE(SGLockScreenWidgetPage) PAGE(SGNavbarSettingsPage)
 PAGE(SGNowPlayingBarSettingsPage) PAGE(SGQueueSettingsPage) PAGE(SGRAlbumSettingsPage) PAGE(SGRArtistSettingsPage)
 PAGE(SGRNavbarSettingsPage)
-PAGE(SGLocalFilesSettingsPage)
+PAGE(SGLocalFilesSettingsPage) PAGE(SGLosslessAddonsSettingsPage)
 PAGE(SGAlbumSettingsPage) PAGE(SGArtistSettingsPage) PAGE(SGPlaylistSettingsPage)
 PAGE(SGRHomeSettingsPage)
 PAGE(SGSingSettingsPage) PAGE(SGSpatialVoiceSettingsPage) PAGE(SGVibrationsSettingsPage)
@@ -145,6 +145,7 @@ NSString *SGListeningStatsSummary(void) { return @"On"; }
 BOOL SGMusicHapticsOn(void) { return NO; }
 BOOL SGMusicHapticsInBackground(void) { return NO; }
 NSString *SGAutoMixSummary(void) { return @"Off"; }
+NSString *SGLosslessAddonsSummary(void) { return @"Off"; }
 NSString *SGSingSummary(void) { return @"Off"; }
 // An iPhone that reads headphone motion, with Spatial voice off.
 BOOL SGSingSpatialAvailable(void) { return YES; }

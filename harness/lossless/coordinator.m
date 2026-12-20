@@ -182,6 +182,10 @@ BOOL SGLosslessStoreRemember(NSString *uri, NSString *path) {
     indexed = uri; ++revision; schedule(dispatch_get_main_queue(), storeChanged);
     return YES;
 }
+// Shared/LosslessAddons, which the coordinator tells about songs and files, is not part of this harness.
+void SGLosslessAddonsReconcile(SPTPlayerState *s) {}
+void SGLosslessAddonsFileFailed(NSString *uri, NSString *path) {}
+void SGLosslessAddonsPlaying(NSString *uri, NSString *path, double seconds) {}
 
 static NSMutableArray<dispatch_block_t> *mainQ, *storeQ, *workers;
 static dispatch_queue_t storeQueue;

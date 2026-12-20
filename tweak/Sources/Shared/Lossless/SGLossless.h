@@ -31,6 +31,9 @@ FOUNDATION_EXPORT NSNotificationName const SGLosslessWriterFailed; // main, obje
 FOUNDATION_EXPORT NSNotificationName const SGLosslessSourceDidChange;
 // Off the main thread: the offset in frames between Spotify's sound and the file where the anchor puts it.
 NSDictionary *_Nullable SGLosslessCheck(NSString *_Nullable *_Nonnull error);
+// The coordinator's serial queue for the Lossless folder (SGLosslessStore.h), set once at launch and nil while
+// Lossless files is off. Shared/LosslessAddons puts the files it downloads in the folder on it.
+dispatch_queue_t _Nullable SGLosslessStoreQueue(void);
 // Spotify's own sound again; `release` also frees the decoded file.
 void SGLosslessStop(BOOL release);
 // Whether the file plays now: anchored, and nothing has changed the source since.

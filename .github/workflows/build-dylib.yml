@@ -1,0 +1,42 @@
+name: Build the tweak dylib only
+
+# The tweak alone, spotifyglass.dylib and its Retrine.bundle, built from the branch picked when it is run: for putting
+# in place of the spotifyglass.dylib of an IPA already built from the same Retrine version. No Spotify IPA is needed.
+# Standard variant (no WireGuard, no phone driver), with Clover, as the release kit's.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dylib:
+    runs-on: macos-latest
+    timeout-minutes: 90
+    env:
+      THEOS: ${{ github.workspace }}/theos
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup-theos
+      - uses: ./.github/actions/setup-clover
+
+      - name: Build the tweak
+        run: env -u MAKELEVEL gmake -C tweak stage CLOVER=1 WIREGUARD=0 SG_DRIVER=0
+
+      - name: Collect the dylib and its bundle
+        run: |
+          out="$RUNNER_TEMP/retrine-dylib"
+          mkdir -p "$out"
+          cp tweak/.theos/obj/spotifyglass.dylib "$out/"
+          bundle="$(find tweak/.theos/_ -type d -path '*/Library/Application Support/Retrine.bundle' | head -n 1)"
+          cp -R "$bundle" "$out/Retrine.bundle"
+          echo "version $(cat version.txt), commit $GITHUB_SHA" > "$out/BUILD.txt"
+          ls -la "$out"
+
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: retrine-dylib
+          path: ${{ runner.temp }}/retrine-dylib

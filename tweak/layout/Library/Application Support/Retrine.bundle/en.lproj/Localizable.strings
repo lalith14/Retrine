@@ -4,24 +4,16 @@
 "album.countdown.time" = "%ldd · %02ldh · %02ldm · %02lds";
 
 "album.queue.add_failed" = "Spotify could not add the album to the queue.";
-
 "album.queue.busy" = "An album is already being added to the queue.";
-
 "album.queue.incomplete" = "Spotify did not return a complete album.";
-
 "album.queue.invalid" = "This is not a Spotify album.";
-
 "album.queue.load_failed" = "Spotify could not load the album. Try again.";
-
 "album.queue.no_result" = "Spotify did not return a queue result.";
-
 "album.queue.not_ready" = "Spotify's queue is not ready.";
-
 "album.queue.prepare_failed" = "Spotify could not prepare the album.";
-
 "album.queue.timeout" = "Spotify took too long to load the album. Try again.";
-
 "album.queue.unconfirmed" = "Spotify did not confirm the album was queued. Check the queue before trying again.";
+
 "album.search" = "Track title or artist";
 
 "bulk.all_saved" = "All songs already have a saved translation in this language.";
@@ -411,12 +403,19 @@
 "player.volume" = "Volume";
 
 "podcast.back" = "Back 15 seconds";
+
 "podcast.forward" = "Forward 15 seconds";
+
 "podcast.native" = "Open Spotify transcript";
+
 "podcast.no_matches" = "No matches.";
+
 "podcast.played" = "Played";
+
 "podcast.remaining" = "%@ left";
+
 "podcast.speed" = "Playback speed";
+
 "podcast.unavailable" = "No transcript is available for this episode.";
 
 "settings.addtab.action.use_link" = "Use Link";
@@ -1725,6 +1724,56 @@
 "settings.lockscreen.translations.subtitle" = "Under the line, when the lyrics have one or automatic translation makes one";
 "settings.lockscreen.translations.title" = "Translations";
 
+"settings.lossless.addons.add.button" = "Add";
+"settings.lossless.addons.add.failed" = "Couldn't add it";
+"settings.lossless.addons.add.message" = "Paste the add-on's address, the same one you use in BitChord. It is kept in the Keychain and never shown in logs.";
+"settings.lossless.addons.add.row" = "Add an add-on…";
+"settings.lossless.addons.add.title" = "Add an add-on";
+"settings.lossless.addons.ahead.subtitle" = "From your queue, so they switch over sooner";
+"settings.lossless.addons.ahead.title" = "Songs fetched ahead";
+"settings.lossless.addons.cap.subtitle" = "The songs played longest ago go first";
+"settings.lossless.addons.cap.title" = "Storage limit";
+"settings.lossless.addons.count.format" = "%lu on";
+"settings.lossless.addons.delete.button" = "Delete";
+"settings.lossless.addons.delete.message" = "Removes the files your add-ons gave from the Lossless folder. Your own files stay.";
+"settings.lossless.addons.delete.row" = "Delete saved songs";
+"settings.lossless.addons.delete.title" = "Delete saved songs?";
+"settings.lossless.addons.downloads.section" = "Downloads";
+"settings.lossless.addons.keychain" = "The Keychain refused to keep it.";
+"settings.lossless.addons.list.footer" = "Each gets 4 s before the next is asked too. One that says \"too many requests\" rests for 3 to 15 minutes. Tap one to test, move or remove it.";
+"settings.lossless.addons.list.title" = "Add-ons, in the order they're asked";
+"settings.lossless.addons.log.copied" = "Log copied";
+"settings.lossless.addons.log.copy" = "Copy log";
+"settings.lossless.addons.log.section" = "Log";
+"settings.lossless.addons.log.subtitle" = "Each song's steps, to see what went wrong";
+"settings.lossless.addons.move_down" = "Ask later";
+"settings.lossless.addons.move_up" = "Ask earlier";
+"settings.lossless.addons.needs_lossless" = "Turn on Lossless files in Playback & local files and restart Spotify first.";
+"settings.lossless.addons.resting.format" = "Resting until %@";
+"settings.lossless.addons.saved.format" = "%lu songs · %@";
+"settings.lossless.addons.saved.title" = "Saved";
+"settings.lossless.addons.seconds.format" = "%ld s";
+"settings.lossless.addons.start.footer" = "Either way, lining the FLAC up with the song takes about 4 s of Spotify's own sound.";
+"settings.lossless.addons.start.section" = "Start of song";
+"settings.lossless.addons.start.spotify" = "Play Spotify first";
+"settings.lossless.addons.start.spotify.note" = "The song starts at once on Spotify's sound and switches to the FLAC once it is downloaded and lined up.";
+"settings.lossless.addons.start.title" = "Start of song";
+"settings.lossless.addons.start.wait" = "Wait for lossless";
+"settings.lossless.addons.start.wait.note" = "A song whose FLAC isn't on the phone yet waits, paused, until it is. Songs fetched ahead never wait.";
+"settings.lossless.addons.test" = "Test";
+"settings.lossless.addons.test.failed.format" = "It doesn't answer: %@";
+"settings.lossless.addons.test.no_manifest" = "No manifest, but search works.";
+"settings.lossless.addons.test.results.format" = "A test search found %lu songs.";
+"settings.lossless.addons.title" = "Lossless add-ons";
+"settings.lossless.addons.turn_off" = "Turn off";
+"settings.lossless.addons.turn_on" = "Turn on";
+"settings.lossless.addons.use.footer" = "When a song has no FLAC or ALAC of yours, your add-ons are asked for one, one at a time in the order below. The first good copy is downloaded to the Lossless folder and plays in place of Spotify's stream. Add-ons get the song's title, artist and length, nothing else.";
+"settings.lossless.addons.use.subtitle" = "Find a FLAC for songs with no file of yours";
+"settings.lossless.addons.use.title" = "Use add-ons";
+"settings.lossless.addons.wait.subtitle" = "Then Spotify's sound plays";
+"settings.lossless.addons.wait.title" = "Longest wait";
+"settings.lossless.addons.wifi.subtitle" = "No add-on downloads over mobile data";
+"settings.lossless.addons.wifi.title" = "Wi-Fi only";
 "settings.lossless.files.subtitle" = "Your own FLACs in place of Spotify's stream";
 "settings.lossless.files.title" = "Lossless files";
 "settings.lossless.footer" = "Put FLAC or ALAC files in Files › Spotify › Lossless. A file plays when its title and length match the song and its sound matches what Spotify plays, from about 4 s after the song starts or you seek. Spotify still streams its own copy, at its lowest quality while the next song has a file. Karaoke and speeds other than 1x keep Spotify's sound. Applies after you restart Spotify.";
@@ -4374,22 +4423,41 @@
 "settings.wireguard.yes" = "yes";
 
 "studio.album_logo" = "Album logo";
+
 "studio.album_logos" = "Custom album logos";
+
 "studio.all" = "All";
+
 "studio.confirm" = "Delete selected artwork (%lu)?";
+
 "studio.edit_cover" = "Edit Cover";
+
 "studio.effect" = "Design effect";
+
 "studio.empty" = "Hold an album cover or artist name to add artwork.";
+
 "studio.folder_covers" = "Custom folder covers";
+
 "studio.glass" = "Glass Tint";
+
 "studio.glow" = "Soft Glow";
+
 "studio.keywords" = "custom album covers artist logos artwork photos design effects focus scale";
+
 "studio.monochrome" = "Monochrome Contrast";
+
 "studio.no_matches" = "No matching artwork";
+
 "studio.search" = "Title, artist, URI or effect";
+
 "studio.shadow" = "Clean Shadow";
+
 "studio.storage" = "Album logos (%lu) are kept. Manage them in Appearance → Cover & Logo Studio.";
+
 "studio.title" = "Cover & Logo Studio";
+
 "studio.vignette" = "Soft Vignette";
+
 "studio.x" = "Horizontal focus";
+
 "studio.y" = "Vertical focus";

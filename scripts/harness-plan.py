@@ -191,6 +191,8 @@ HARNESSES = [
      "run": "sh harness/lyrics-background/build.sh"},
     {"name": "Lyrics PiP text", "dir": "lyrics-pip", "theos": True,
      "run": "sh harness/lyrics-pip/build.sh && harness/lyrics-pip/build/lyrics-pip"},
+    {"name": "Lossless add-ons", "dir": "lossless-addons", "theos": True,
+     "run": "sh harness/lossless-addons/check.sh"},
     {"name": "Lyrics sources", "dir": "lyrics-sources",
      "run": "sh harness/lyrics-sources/build.sh"},
     {"name": "Genius lyrics", "dir": "genius-lyrics",
@@ -343,7 +345,7 @@ SKIP_PARTS = {"build", ".build"}
 # use their process name even when CFFIXED_USER_HOME points somewhere else.
 SHARED_PREFERENCE_DOMAINS = {
     "check": {
-        "adblock", "appearance-page", "driver", "genius-lyrics", "gesture-hold", "home-tiles", "local-files", "lyrics-sources",
+        "adblock", "appearance-page", "driver", "genius-lyrics", "gesture-hold", "home-tiles", "local-files", "lossless-addons", "lyrics-sources",
         "lyrics-translation", "native-declutter", "player",
         "prefs", "radio-modes", "spicy-lyrics", "update",
     },
