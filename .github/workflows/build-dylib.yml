@@ -10,7 +10,7 @@ on:
     branches: [feat/lossless-addons-1.0.3]
 
 permissions:
-  contents: read
+  contents: write   # the draft release below
 
 jobs:
   dylib:
@@ -72,3 +72,17 @@ jobs:
         with:
           name: retrine-dylib
           path: ${{ runner.temp }}/retrine-dylib
+
+      # A draft release, seen only by the repository's owner and collaborators, holds the dylib too: it can be
+      # downloaded with the GitHub API where artifacts can't.
+      - name: Attach the dylib to a draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=lossless-addons-dylib
+          if ! gh release view "$tag" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$tag" -R "$GITHUB_REPOSITORY" --draft --target "$GITHUB_SHA" --title "Lossless add-ons dylib" \
+              --notes "spotifyglass.dylib from feat/lossless-addons-1.0.3: Retrine 1.0.3 with Lossless add-ons."
+          fi
+          gh release upload "$tag" -R "$GITHUB_REPOSITORY" --clobber "$RUNNER_TEMP/retrine-dylib/spotifyglass.dylib" \
+            "$RUNNER_TEMP/retrine-dylib/BUILD.txt"
